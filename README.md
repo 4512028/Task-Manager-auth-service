@@ -1,3 +1,8 @@
+
+
+ 
+
+
 auth-service/
 ├── cmd/
 │   └── main.go                     # Server entry point
@@ -55,3 +60,9 @@ auth-service/
 
 docker run --name authdb -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=authdb -p 5432:5432 -d postgres
 
+
+
+
+docker run --name redis \ -p 6379:6379 \ -d redis:7 \ redis-server --requirepass redis
+
+docker exec -it redis redis-cli -a redis

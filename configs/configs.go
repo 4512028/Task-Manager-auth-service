@@ -16,7 +16,7 @@ type Config struct {
 // LoadConfig reads the .env file and populates the Config struct
 func LoadConfig() Config {
 	// 1. Load the .env file
-	err := godotenv.Load("../.env")
+	err := godotenv.Load(".env")
 	if err != nil {
 		// Log a warning if .env isn't found, but allow reading from the actual environment
 		log.Println("Warning: Could not load .env file. Reading from system environment.")
