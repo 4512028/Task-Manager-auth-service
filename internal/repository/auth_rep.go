@@ -40,7 +40,6 @@ func (r *authRepository) CreateUser(user *model.User) error {
 // GetUserByEmail retrieves a user based on their unique email
 func (r *authRepository) GetUserByEmail(email string) (*model.User, error) {
 	var user model.User
-
 	// GORM's First method finds the first record matching the condition
 	result := r.db.Where("email = ?", email).First(&user)
 

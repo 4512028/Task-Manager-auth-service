@@ -43,7 +43,7 @@ func TestMain(m *testing.M) {
 
 	// 3. Initialize Databases (PostgreSQL and Redis)
 	database.ConnectDB(testConfig)
-	database.InitRedis()
+	database.InitRedis(testConfig)
 
 	// 4. Clean up previous test user if exists
 	database.DB.Unscoped().Where("email = ?", TestEmail).Delete(&model.User{})

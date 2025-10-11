@@ -18,7 +18,6 @@ const (
 type User struct {
 	// gorm.Model includes ID, CreatedAt, UpdatedAt, DeletedAt
 	gorm.Model
-
 	FirstName string `gorm:"type:varchar(50);not null"`
 	LastName  string `gorm:"type:varchar(50);not null"`
 	Email     string `gorm:"type:varchar(100);uniqueIndex;not null"`

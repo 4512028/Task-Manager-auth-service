@@ -74,8 +74,8 @@ func AuthMiddleware(cfg config.Config) func(http.Handler) http.Handler {
 			if !ok {
 				// Note: While this is a security best practice, your code logic may not strictly require it if not checking a blacklist.
 				// However, including it as a claim is standard for token management.
-				// http.Error(w, "Token missing UUID claim", http.StatusUnauthorized)
-				// return
+				http.Error(w, "Token missing UUID claim", http.StatusUnauthorized)
+				return
 			}
 
 			// Optional: Blacklist check using AccessUUID against Redis (Recommended but omitted here for brevity)
