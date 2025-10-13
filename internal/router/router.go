@@ -26,8 +26,16 @@ func SetupRouter(cfg config.Config) *mux.Router {
 	// Rate limit: 5 requests per 1 minute on key endpoints
 	rateLimitMiddleware := middleware.RateLimitMiddleware(20, time.Minute*1)
 
+	// --- Global Middlewares ---
+	errorMiddleware := middleware.ErrorHandlerMiddleware
+	loggingMiddleware := middleware.LoggingMiddleware
+
 	// --- 3. Initialize Router ---
 	r := mux.NewRouter()
+
+	// Apply global middlewares to the main router
+	r.Use(errorMiddleware)
+	r.Use(loggingMiddleware)
 
 	// --- 4. Public Routes (Authenticated but rate-limited) ---
 	publicRouter := r.PathPrefix("/api").Subrouter()
