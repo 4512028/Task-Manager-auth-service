@@ -30,12 +30,12 @@ func LoadConfig() Config {
 
 	// 2. Read values from the environment (either system or loaded from .env)
 	cfg := Config{
-		DatabaseURL:   os.Getenv("DATABASE_URL"),
-		JWTSecret:     os.Getenv("JWT_SECRET"),
-		RedisAddress:  os.Getenv("REDIS_ADDR"),
-		RedisPassword: os.Getenv("REDIS_PASSWORD"),
-		RedisDB:       rdb,
-		Port:          os.Getenv("PORT"),
+		DatabaseURL:  os.Getenv("DATABASE_URL"),
+		JWTSecret:    os.Getenv("JWT_SECRET"),
+		RedisAddress: os.Getenv("REDIS_ADDR"),
+		// RedisPassword: os.Getenv("REDIS_PASSWORD"),
+		RedisDB: rdb,
+		Port:    os.Getenv("PORT"),
 	}
 
 	if cfg.DatabaseURL == "" {

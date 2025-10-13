@@ -1,0 +1,103 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------------------
+  # 1. GO AUTH SERVICE CONTAINER
+  # ----------------------------------------------------
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-auth-service
+    ports:
+      - "8080:8080"
+    environment:
+      # Pass the service names as hostnames for communication!
+      - DB_HOST=pg-db      
+      - REDIS_HOST=redis-cache
+      - DB_PORT=5432
+      - REDIS_PORT=6379
+      # Set other required ENV variables directly or reference the .env file
+      - DB_USER=root
+      - DB_PASSWORD=secret
+      - DB_NAME=auth_db
+      - ENV=development 
+    depends_on:
+      - pg-db
+      - redis-cache
+    networks:
+      - monitoring
+
+  # ----------------------------------------------------
+  # 2. POSTGRESQL DATABASE
+  # ----------------------------------------------------
+  pg-db:
+    image: postgres:latest
+    container_name: pg-db
+    environment:
+      - POSTGRES_USER=root
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=auth_db
+    # Map port only for local access/tools like pgAdmin
+    ports:
+      - "5432:5432" 
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - monitoring
+
+  # ----------------------------------------------------
+  # 3. REDIS CACHE
+  # ----------------------------------------------------
+  redis-cache:
+    image: redis:latest
+    container_name: redis-cache
+    ports:
+      - "6379:6379"
+    networks:
+      - monitoring
+
+  # ----------------------------------------------------
+  # 4. PROMETHEUS CONTAINER
+  # ----------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+    networks:
+      - monitoring
+    depends_on:
+      - auth-service
+
+  # ----------------------------------------------------
+  # 5. GRAFANA CONTAINER
+  # ----------------------------------------------------
+  grafana:
+    image: grafana/grafana:10.1.5
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=strongpassword
+    restart: unless-stopped
+    networks:
+      - monitoring
+    depends_on:
+      - prometheus
+
+volumes:
+  grafana_data: {}
+  postgres_data: {}
+
+networks:
+  monitoring:
+    driver: bridge

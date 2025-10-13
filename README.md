@@ -67,6 +67,8 @@ REDIS_DB=0
 
 ---
 
+
+
 ### 2️⃣ Run Dependencies (PostgreSQL & Redis)
 
 You can spin them up using Docker:
@@ -78,6 +80,12 @@ docker run --name pg-db   -e POSTGRES_PASSWORD=secret   -e POSTGRES_USER=root   
 # Redis
 docker run --name redis-cache   -p 6379:6379   -d redis:latest
 ```
+# prometheous  
+docker run -d \
+  --name prometheus \
+  -p 9090:9090 \
+  -v $(pwd)/prometheus.yml:/etc/prometheus/prometheus.yml \
+  prom/prometheus
 
 📝 *If your app runs inside Docker too, use service names like `DB_HOST=pg-db` and `REDIS_HOST=redis-cache`.*
 

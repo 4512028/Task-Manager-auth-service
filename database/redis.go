@@ -14,9 +14,9 @@ var Rdb *redis.Client
 func InitRedis(cfg config.Config) {
 
 	Rdb = redis.NewClient(&redis.Options{
-		Addr:     cfg.RedisAddress,
-		Password: cfg.RedisPassword,
-		DB:       cfg.RedisDB,
+		Addr: cfg.RedisAddress,
+		// Password: cfg.RedisPassword,
+		DB: cfg.RedisDB,
 	})
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
